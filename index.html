@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Central de Projetos — Pastor Guilherme</title>
+<title>SinAi — Painel do Pastor Guilherme</title>
 <style>
   :root{
     --bg:#e3e8f1; --surface:#ffffff; --surface2:#f6f8fb; --surface3:#e0e7f1;
@@ -206,7 +206,7 @@
 <body>
 
 <header>
-  <div class="logo"><div class="mark" id="logoMark"></div>Central de Projetos</div>
+  <div class="logo"><div class="mark" id="logoMark"></div>SinAi</div>
   <div class="status" id="statusBox"><span class="dot" id="statusDot"></span><span id="statusTx">local</span></div>
   <div class="topbtns">
     <button class="btn toggle" id="compactBtn" onclick="toggleCompact()"><span class="bic" data-ic="layout"></span>Modo compacto</button>
@@ -270,7 +270,7 @@
 
 <div class="overlay" id="ov-prompt">
   <div class="modal">
-    <h3><span data-ic="grid"></span>Molde base — prompt para outras IAs</h3>
+    <h3><span data-ic="grid"></span>Molde base do SinAi — prompt para outras IAs</h3>
     <div class="mbody2">
       Copie e cole na outra IA. Ela devolve o projeto no formato certo; depois use "Importar". Para instruções completas, use o botão <b>Diretrizes</b>.
       <textarea id="promptBox" readonly></textarea>
@@ -336,6 +336,7 @@ const BRAND={
 
 /* ===== ÍCONES GENÉRICOS (traço) ===== */
 const GEN={
+  mount:'<polyline points="3 20 9 7 13 13.5 16 8.5 21 20"/><line x1="3" y1="20" x2="21" y2="20"/><path d="M7.5 11.5l1.5 2 1.5-2"/>',
   globe:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
   database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
   key:'<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
@@ -385,7 +386,7 @@ const GEN={
 };
 
 /* nomes exibidos no seletor */
-const ICON_LABELS={supabase:"Supabase",github:"GitHub",n8n:"n8n",google:"Google",adsense:"AdSense",whatsapp:"WhatsApp",hostinger:"Hostinger",vercel:"Vercel",uber:"Uber",mercadopago:"M. Pago",meta:"Meta",tiktok:"TikTok",shopee:"Shopee",drive:"Drive",notion:"Notion",figma:"Figma",stripe:"Stripe",instagram:"Instagram",youtube:"YouTube",apple:"Apple",android:"Android",cloudflare:"Cloudflare",docker:"Docker",globe:"Site",database:"Banco",key:"Chave",user:"Conta",users:"Equipe",cloud:"Nuvem",folder:"Pasta",link:"Link",chart:"Métricas",cart:"Loja",rocket:"Deploy",lock:"Segurança",wrench:"Ferramenta",bot:"Robô",mail:"E-mail",doc:"Documento",money:"Finanças",truck:"Entrega",gear:"Config",bulb:"Ideia",check:"Feito",phone:"Mobile",code:"Código",box:"Produto",chat:"Chat",monitor:"Tela",card:"Cartão",zap:"Automação",megaphone:"Anúncio",map:"Plano",sync:"Sync",cpu:"IA/CPU"};
+const ICON_LABELS={supabase:"Supabase",github:"GitHub",n8n:"n8n",google:"Google",adsense:"AdSense",whatsapp:"WhatsApp",hostinger:"Hostinger",vercel:"Vercel",uber:"Uber",mercadopago:"M. Pago",meta:"Meta",tiktok:"TikTok",shopee:"Shopee",drive:"Drive",notion:"Notion",figma:"Figma",stripe:"Stripe",instagram:"Instagram",youtube:"YouTube",apple:"Apple",android:"Android",cloudflare:"Cloudflare",docker:"Docker",mount:"Monte",globe:"Site",database:"Banco",key:"Chave",user:"Conta",users:"Equipe",cloud:"Nuvem",folder:"Pasta",link:"Link",chart:"Métricas",cart:"Loja",rocket:"Deploy",lock:"Segurança",wrench:"Ferramenta",bot:"Robô",mail:"E-mail",doc:"Documento",money:"Finanças",truck:"Entrega",gear:"Config",bulb:"Ideia",check:"Feito",phone:"Mobile",code:"Código",box:"Produto",chat:"Chat",monitor:"Tela",card:"Cartão",zap:"Automação",megaphone:"Anúncio",map:"Plano",sync:"Sync",cpu:"IA/CPU"};
 const PICKER_ICONS=Object.keys(ICON_LABELS);
 
 function icon(id,s=16){
@@ -396,7 +397,7 @@ function icon(id,s=16){
 }
 
 /* ===== DIRETRIZES (arquivo-mãe embutido) ===== */
-const DIRETRIZES=`# Diretrizes — Central de Projetos (para qualquer IA)
+const DIRETRIZES=`# Diretrizes — SinAi (painel do Pastor Guilherme, para qualquer IA)
 
 Envie este documento a IA no inicio de qualquer projeto.
 
@@ -408,8 +409,8 @@ Envie este documento a IA no inicio de qualquer projeto.
 5. NUNCA apague nada sem permissao expressa — e mesmo com permissao, alerte antes sobre os riscos.
 6. Pense sempre em escalonamento e profissionalismo, a nao ser que ele diga o contrario.
 
-## 1. O que e a Central
-Painel unico onde o Pastor acompanha todos os projetos. Sua obrigacao: quando pedido (ou ao fim de cada sessao importante), gerar UM JSON no molde da secao 4, sem texto antes ou depois.
+## 1. O que e o SinAi
+Painel unico onde o Pastor acompanha todos os projetos. Sua obrigacao: quando pedido (ou ao fim de cada sessao importante), enviar/gerar o projeto no molde no molde da secao 4, sem texto antes ou depois.
 
 ## 2. Pastas de trabalho (OBRIGATORIO, antes de criar qualquer arquivo)
 1. Pergunte: "Em qual pasta local este projeto deve ficar? Ha pasta na nuvem (Drive, GitHub...)?"
@@ -454,7 +455,7 @@ Prioridades por tipo:
   "notas":["Decisao registrada."]
 }
 
-## 5. Envio direto ao painel (versao hospedada)
+## 5. Envio direto ao SinAi (versao hospedada)
 Se o Pastor fornecer URL/token do painel, envie o projeto por HTTP POST em <url>/rest/v1/rpc/salvar_projeto com body {"p_token":"...","p_data":{...molde...}} e headers apikey/Authorization com a anon key. PREENCHA O MAXIMO possivel de campos deduzindo do trabalho feito; vazio so o que nao souber. Leia o estado atual antes com listar_projetos.
 
 ## 6. Regras finais
@@ -629,9 +630,9 @@ function isNewProject(p){ return !p.etapas.length && !p.checklist.length && !p.f
 
 function guiaCard(){
   return `<div class="card s-guia">
-    <div class="shead"><div class="sic">${icon("book",16)}</div>Comece aqui — Diretrizes para a IA</div>
+    <div class="shead"><div class="sic">${icon("book",16)}</div>Comece aqui — Diretrizes do SinAi</div>
     <div class="sbody"><div class="guiaBox">
-      <p>Antes de qualquer coisa, envie o arquivo-mãe de diretrizes à IA que vai cuidar deste projeto. Ele define a conduta, obriga a definição da pasta de trabalho (local e/ou nuvem) logo no início e ensina o molde JSON para trazer tudo de volta para este painel.</p>
+      <p>Antes de qualquer coisa, envie o arquivo-mãe de diretrizes à IA que vai cuidar deste projeto. Ele define a conduta, obriga a definição da pasta de trabalho (local e/ou nuvem) logo no início e ensina o molde JSON para trazer tudo de volta para o SinAi.</p>
       <div style="display:flex;flex-direction:column;gap:8px">
         <button class="btn primary" onclick="copyText(DIRETRIZES,this)">${icon("copy",14)}Copiar diretrizes</button>
         <button class="btn" onclick="openModal('diretrizes')">${icon("book",14)}Ler o arquivo</button>
@@ -798,7 +799,7 @@ end $$;
 `;
 function iaInstructions(){
   const u=CFG?CFG.url:"<URL-DO-SUPABASE>", t=CFG?CFG.token:"<TOKEN-DO-PAINEL>", a=CFG?CFG.anon:"<ANON-KEY>";
-  return "ENVIO DIRETO AO PAINEL DO PASTOR GUILHERME\n"+
+  return "ENVIO DIRETO AO SINAI — PAINEL DO PASTOR GUILHERME\n"+
   "Ao final de cada sessão (ou quando ele pedir), envie o projeto por HTTP:\n\n"+
   "POST "+u+"/rest/v1/rpc/salvar_projeto\n"+
   "Headers:\n  apikey: "+a+"\n  Authorization: Bearer "+a+"\n  Content-Type: application/json\n"+
@@ -811,9 +812,9 @@ function renderConfig(){
   const c=CFG||{url:"",anon:"",token:""};
   document.getElementById("content").innerHTML=`
   <div class="card s-guia">
-    <div class="shead"><div class="sic">${icon("gear",16)}</div>Configurações do painel</div>
+    <div class="shead"><div class="sic">${icon("gear",16)}</div>Configurações do SinAi</div>
     <div class="sbody"><div class="cfgGrid">
-      <p style="font-size:12.5px;color:var(--ink2)">Estas são as chaves que mantêm o painel no ar. Guarde-as com cuidado: quem tiver a URL + token consegue ler e alterar tudo. Passo a passo completo no arquivo <b>subir-painel.md</b>.</p>
+      <p style="font-size:12.5px;color:var(--ink2)">Estas são as chaves que mantêm o SinAi no ar. Guarde-as com cuidado: quem tiver a URL + token consegue ler e alterar tudo. Passo a passo completo no arquivo <b>subir-painel.md</b>.</p>
       <div class="cfgField"><label>Supabase URL</label><input id="cf-url" value="${esc(c.url)}" placeholder="https://xxxx.supabase.co"></div>
       <div class="cfgField"><label>Supabase anon key</label><input id="cf-anon" value="${esc(c.anon)}" placeholder="eyJ..."></div>
       <div class="cfgField"><label>Token do painel (definido no setup.sql)</label><input id="cf-token" value="${esc(c.token)}" placeholder="sua senha forte"></div>
@@ -825,9 +826,9 @@ function renderConfig(){
     </div></div>
   </div>
   <div class="card s-op">
-    <div class="shead"><div class="sic">${icon("cpu",16)}</div>Instruções para IAs enviarem direto ao painel</div>
+    <div class="shead"><div class="sic">${icon("cpu",16)}</div>Instruções para IAs enviarem direto ao SinAi</div>
     <div class="sbody">
-      <p style="font-size:12.5px;color:var(--ink2);margin-bottom:8px">Cole este bloco (junto com as diretrizes) na IA que estiver trabalhando. Ela envia o projeto já preenchido ao máximo e o painel atualiza sozinho em segundos.</p>
+      <p style="font-size:12.5px;color:var(--ink2);margin-bottom:8px">Cole este bloco (junto com as diretrizes) na IA que estiver trabalhando. Ela envia o projeto já preenchido ao máximo e o SinAi atualiza sozinho em segundos.</p>
       <textarea readonly style="width:100%;height:190px;background:#eaf0fa;border:1.5px solid #9fb0ca;border-radius:10px;font-family:var(--mono);font-size:11px;padding:10px">${esc(iaInstructions())}</textarea>
       <div style="margin-top:8px"><button class="btn primary" onclick="copyText(iaInstructions(),this)">${icon("copy",14)}Copiar instruções de envio</button></div>
     </div>
@@ -1013,7 +1014,7 @@ function doImport(){
 let toastTimer;
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2500); }
 function renderStatic(){
-  $("#logoMark").innerHTML=icon("grid",15);
+  $("#logoMark").innerHTML=icon("mount",17);
   $("#compassIc").innerHTML=icon("compass",34);
   document.querySelectorAll("[data-ic]").forEach(el=>{ el.innerHTML=icon(el.getAttribute("data-ic"),14); });
   renderDock();
