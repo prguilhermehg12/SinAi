@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Projetos — Pastor Guilherme</title>
+<style>
+  :root{
+    --bg:#eef1f6; --surface:#ffffff; --surface2:#f6f8fb; --surface3:#eaeef5;
+    --border:#dde3ec; --ink:#1d2433; --ink2:#5a6478; --ink3:#949db0;
+    --laranja:#ff5c38; --roxo:#7c5cf0; --azul:#2f8fe5; --verde:#18b877; --amarelo:#e79a12; --rosa:#ee4d7e;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 1px 3px rgba(29,36,51,.08),0 4px 14px rgba(29,36,51,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:13.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select{font:inherit;color:inherit}
+  svg.ic{display:block;flex-shrink:0}
+
+  header{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:60;box-shadow:var(--shadow)}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--laranja),var(--rosa));display:flex;align-items:center;justify-content:center;color:#fff}
+  .topbtns{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+  .btn{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);color:var(--ink2);font-size:12px;font-weight:600;transition:.15s}
+  .btn:hover{color:var(--ink);border-color:var(--ink3)}
+  .btn.primary{background:linear-gradient(135deg,var(--laranja),#ff7a3d);color:#fff;border-color:transparent}
+  .btn.toggle.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  nav{display:flex;gap:5px;padding:9px 18px 0;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto}
+  .ptab{padding:8px 16px 10px;border-radius:10px 10px 0 0;color:var(--ink2);font-size:13px;font-weight:600;white-space:nowrap;border:1px solid transparent;border-bottom:none;display:flex;align-items:center;gap:8px}
+  .ptab.active{background:var(--bg);color:var(--ink);border-color:var(--border)}
+  .ptab.add{color:var(--ink3)}
+  .ptab.add:hover{color:var(--laranja)}
+
+  .layout{display:grid;grid-template-columns:230px minmax(0,1fr) 320px;gap:16px;max-width:1500px;margin:0 auto;padding:16px 18px 80px;align-items:start}
+  @media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 300px}.browserCol{display:none}}
+  @media(max-width:780px){.layout{grid-template-columns:1fr}.rightCol{order:2}}
+
+  .browserCol{position:sticky;top:120px}
+  .browserBox{background:var(--surface);border:2px dashed var(--border);border-radius:16px;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink3);text-align:center;padding:20px}
+  .browserBox b{color:var(--ink2);font-size:13px}
+  .browserBox small{font-size:11px;line-height:1.5}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+  .hero{padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#fff7f4,#f6f2ff 70%,#f0f7ff)}
+  .hero .hicon{width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,var(--laranja),var(--rosa));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 18px rgba(255,92,56,.3);color:#fff}
+  .hero h1{font-size:21px;font-weight:800}
+  .hero .desc{color:var(--ink2);font-size:12.5px;max-width:520px;margin-top:2px}
+  .badge{font-size:10.5px;padding:4px 12px;border-radius:20px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-left:auto}
+  .badge.andamento{background:#e2f7ee;color:var(--verde)}
+  .badge.planejamento{background:#fdf3dd;color:var(--amarelo)}
+  .badge.pausado{background:var(--surface3);color:var(--ink2)}
+
+  .storage{display:flex;gap:10px;padding:12px 22px;background:var(--surface2);border-top:1px solid var(--border);flex-wrap:wrap;font-size:12px}
+  .storage .stg{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:6px 10px;color:var(--ink2)}
+  .storage .stg .lbl{color:var(--ink3);font-weight:700;font-size:10.5px;text-transform:uppercase}
+  .storage .stg .val{font-family:var(--mono);font-size:11px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+
+  .flow{display:flex;gap:0;overflow-x:auto;padding:14px 18px}
+  .fstep{flex:1;min-width:104px;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;text-align:center}
+  .fstep .fic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);color:var(--ink2)}
+  .fstep .ft{font-size:11.5px;font-weight:700}
+  .fstep .fs{font-size:10px;color:var(--ink3)}
+  .fstep:not(:last-child):after{content:"";position:absolute;right:-8px;top:30px;width:16px;height:2px;background:var(--ink3);opacity:.4}
+  .fstep.now .ft{color:var(--laranja)}
+  .fstep.now .fic{outline:2px solid var(--laranja);color:var(--laranja)}
+  .fstep.done .fic{color:var(--verde)}
+
+  .shead{display:flex;align-items:center;gap:10px;padding:13px 20px;font-size:13.5px;font-weight:800;border-bottom:1px solid var(--border)}
+  .shead .sic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+  .shead .scount{margin-left:auto;font-size:11px;font-weight:600;color:var(--ink3)}
+  .s-guia .sic{background:#e3f0fc;color:var(--azul)}
+  .s-op .sic{background:#ffe9e3;color:var(--laranja)}
+  .s-fi .sic{background:#e2f7ee;color:var(--verde)}
+  .s-no .sic{background:#efeafd;color:var(--roxo)}
+  .sbody{padding:12px 20px 16px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:980px){.cols2{grid-template-columns:1fr}}
+
+  .bigprog{display:flex;align-items:center;gap:13px;padding:4px 0 8px}
+  .ring{position:relative;width:56px;height:56px;flex-shrink:0}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+  .stage{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--surface3);font-size:12.5px}
+  .stage:last-child{border-bottom:none}
+  .stage .st-ic{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink3);color:var(--ink3)}
+  .stage.done .st-ic{background:var(--verde);border-color:var(--verde);color:#fff}
+  .stage.now .st-ic{border-color:var(--laranja)}
+  .stage.now .st-ic:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--laranja)}
+  .stage.done .st-tx{color:var(--ink3);text-decoration:line-through}
+  .stage.now .st-tx{font-weight:700}
+  .stage .st-note{margin-left:auto;font-size:10.5px;color:var(--laranja)}
+
+  .chk{display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:12.5px;cursor:pointer;border-bottom:1px solid var(--surface3)}
+  .chk:last-child{border-bottom:none}
+  .chk input{margin-top:2px;width:15px;height:15px;accent-color:var(--verde)}
+  .chk.c span{color:var(--ink3);text-decoration:line-through}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink3);padding:7px 8px 5px;border-bottom:1px solid var(--border)}
+  td{padding:8px;border-bottom:1px solid var(--surface3)}
+  tr:last-child td{border-bottom:none}
+  td.num{font-family:var(--mono);font-size:12px;font-weight:600}
+  .due{font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:10px;background:var(--surface3);color:var(--ink2)}
+  .due.soon{background:#fdf3dd;color:var(--amarelo)}
+  .note{font-size:12.5px;color:var(--ink2);padding:8px 0 8px 26px;border-bottom:1px solid var(--surface3);position:relative}
+  .note .nic{position:absolute;left:2px;top:9px;color:var(--ink3)}
+  .note:last-child{border-bottom:none}
+  .empty{color:var(--ink3);font-size:12.5px;padding:12px 0;text-align:center}
+
+  .guiaBox{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .guiaBox p{flex:1;min-width:220px;font-size:12.5px;color:var(--ink2)}
+
+  .rightCol{position:sticky;top:120px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 140px)}
+  .rcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0}
+  .rcard>.rhead{display:flex;align-items:center;gap:8px;padding:11px 14px;font-size:12.5px;font-weight:800;border-bottom:1px solid var(--border);color:var(--ink)}
+  .rcard>.rhead .hic{color:var(--ink2)}
+  .rcard>.rhead .addBtn{margin-left:auto;width:22px;height:22px;border-radius:7px;background:var(--surface3);color:var(--ink2);display:flex;align-items:center;justify-content:center}
+  .rcard>.rhead .addBtn:hover{background:var(--laranja);color:#fff}
+  .rbody{padding:6px 12px 12px;overflow-y:auto}
+  .rcard.links .rbody{max-height:280px}
+  .rcard.keys .rbody{max-height:220px}
+  .rcard.logins .rbody{max-height:200px}
+  .rbody::-webkit-scrollbar{width:8px}
+  .rbody::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+  .litem{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--surface3);font-size:12.5px}
+  .litem:last-child{border-bottom:none}
+  .litem .lic{width:28px;height:28px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;border:1px solid transparent;color:var(--ink2)}
+  .litem .lic:hover{border-color:var(--laranja)}
+  .litem .lmain{flex:1;min-width:0}
+  .litem .lname{font-weight:700;font-size:12px;outline:none;border-radius:4px;padding:1px 3px}
+  .litem .lsub{font-family:var(--mono);font-size:10.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;outline:none;border-radius:4px;padding:1px 3px}
+  .litem [contenteditable="true"]{background:#fff8e8;box-shadow:0 0 0 1px var(--amarelo)}
+  .litem .lacts{display:flex;gap:3px;flex-shrink:0}
+  .mini{width:24px;height:24px;border-radius:7px;background:var(--surface2);color:var(--ink3);display:flex;align-items:center;justify-content:center}
+  .mini:hover{color:var(--ink);background:var(--surface3)}
+  .mini.ok{background:#e2f7ee;color:var(--verde)}
+
+  body.compact .layout{grid-template-columns:minmax(0,1fr) 64px;gap:10px}
+  body.compact .browserCol{display:block;position:static}
+  body.compact .browserBox{min-height:calc(100vh - 160px)}
+  body.compact .centerCol{display:none}
+  body.compact .rightCol{max-height:none;gap:8px;align-items:stretch}
+  body.compact .rcard{display:none}
+  .dock{display:none}
+  body.compact .dock{display:flex;flex-direction:column;gap:8px}
+  .dockBtn{position:relative;width:52px;height:52px;border-radius:14px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+  .dockBtn:hover{border-color:var(--laranja);color:var(--laranja)}
+  .dockBtn .tip{position:absolute;right:60px;top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s}
+  .dockBtn:hover .tip{opacity:1}
+  .popPanel{position:fixed;right:84px;top:120px;width:340px;max-height:70vh;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 40px rgba(29,36,51,.25);z-index:80;display:none;flex-direction:column}
+  .popPanel.open{display:flex}
+  .popPanel .phead{display:flex;align-items:center;gap:8px;padding:12px 16px;font-weight:800;font-size:13px;border-bottom:1px solid var(--border)}
+  .popPanel .phead .x{margin-left:auto;color:var(--ink3)}
+  .popPanel .pbody{padding:10px 14px;overflow-y:auto}
+
+  .overlay{position:fixed;inset:0;background:rgba(29,36,51,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .overlay.open{display:flex}
+  .modal{background:var(--surface);border-radius:18px;width:100%;max-width:620px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(29,36,51,.3)}
+  .modal h3{padding:16px 20px;border-bottom:1px solid var(--border);font-size:14px;display:flex;align-items:center;gap:8px}
+  .modal .mbody2{padding:14px 20px;overflow-y:auto;font-size:12.5px;color:var(--ink2)}
+  .modal textarea{width:100%;height:200px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--ink);font-family:var(--mono);font-size:11.5px;padding:10px;resize:vertical;margin-top:10px}
+  .modal .mfoot{padding:12px 20px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
+  .modal .err{color:#d9403a;font-size:12px;margin-top:8px;display:none}
+  .iconGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+  .iconGrid button{padding:9px 4px 6px;border-radius:10px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2)}
+  .iconGrid button:hover{background:#ffe9e3}
+  .iconGrid .iname{font-size:8.5px;color:var(--ink3);overflow:hidden;max-width:100%;text-overflow:ellipsis;white-space:nowrap}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:11px;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none;z-index:200}
+  .toast.show{opacity:1}
+  .status{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 11px}
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--ink3)}
+  .status.ok .dot{background:var(--verde)}
+  .status.err .dot{background:#d9403a}
+  .cfgGrid{display:flex;flex-direction:column;gap:10px}
+  .cfgField label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--ink3);display:block;margin-bottom:3px}
+  .cfgField input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-family:var(--mono);font-size:12px}
+  .cfgField textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-family:var(--mono);font-size:11px;height:150px;resize:vertical}
+  .hint{background:#fff3ee;border:1px solid #ffd3c4;color:#b3492f;font-size:11.5px;border-radius:12px;padding:9px 13px;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="mark" id="logoMark"></div>Central de Projetos</div>
+  <div class="status" id="statusBox"><span class="dot" id="statusDot"></span><span id="statusTx">local</span></div>
+  <div class="topbtns">
+    <button class="btn toggle" id="compactBtn" onclick="toggleCompact()"><span class="bic" data-ic="layout"></span>Modo compacto</button>
+    <button class="btn" onclick="openCfg()"><span class="bic" data-ic="gear"></span>Configurações</button>
+    <button class="btn" onclick="openModal('diretrizes')"><span class="bic" data-ic="book"></span>Diretrizes</button>
+    <button class="btn" onclick="openModal('prompt')"><span class="bic" data-ic="grid"></span>Molde p/ IAs</button>
+    <button class="btn" onclick="openModal('import')"><span class="bic" data-ic="down"></span>Importar</button>
+    <button class="btn primary" onclick="exportProject()"><span class="bic" data-ic="up"></span>Exportar</button>
+  </div>
+</header>
+
+<nav id="tabs"></nav>
+
+<div class="layout">
+  <aside class="browserCol">
+    <div class="browserBox">
+      <span id="compassIc"></span>
+      <b>Navegador integrado</b>
+      <small>Espaço reservado.<br>As abas de sites abertos<br>entram aqui na versão desktop.</small>
+    </div>
+  </aside>
+
+  <div class="centerCol" id="content"></div>
+
+  <aside class="rightCol">
+    <div class="dock" id="dock"></div>
+    <div class="rcard links">
+      <div class="rhead"><span class="hic" data-ic="link"></span>Links rápidos<button class="addBtn" onclick="addLink()" data-ic="plus"></button></div>
+      <div class="rbody" id="linksBody"></div>
+    </div>
+    <div class="rcard keys">
+      <div class="rhead"><span class="hic" data-ic="key"></span>Chaves<button class="addBtn" onclick="addKey()" data-ic="plus"></button></div>
+      <div class="rbody" id="keysBody"></div>
+    </div>
+    <div class="rcard logins">
+      <div class="rhead"><span class="hic" data-ic="user"></span>Logins<button class="addBtn" onclick="addLogin()" data-ic="plus"></button></div>
+      <div class="rbody" id="loginsBody"></div>
+    </div>
+  </aside>
+</div>
+
+<div class="popPanel" id="popPanel">
+  <div class="phead"><span id="popTitle"></span><button class="x" onclick="closePop()" data-ic="x"></button></div>
+  <div class="pbody" id="popBody"></div>
+</div>
+
+<div class="overlay" id="ov-import">
+  <div class="modal">
+    <h3><span data-ic="down"></span>Importar projeto (JSON no molde base)</h3>
+    <div class="mbody2">
+      Cole o JSON gerado por qualquer IA seguindo o molde. <b style="color:var(--amarelo)">Lembrete:</b> alterações aqui são temporárias — exporte e envie ao Claude para gravar em definitivo.
+      <textarea id="importBox" placeholder='{ "id": "meu-projeto", "nome": "...", ... }'></textarea>
+      <div class="err" id="importErr"></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn" onclick="closeModals()">Cancelar</button>
+      <button class="btn primary" onclick="doImport()">Importar</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-prompt">
+  <div class="modal">
+    <h3><span data-ic="grid"></span>Molde base — prompt para outras IAs</h3>
+    <div class="mbody2">
+      Copie e cole na outra IA. Ela devolve o projeto no formato certo; depois use "Importar". Para instruções completas, use o botão <b>Diretrizes</b>.
+      <textarea id="promptBox" readonly></textarea>
+    </div>
+    <div class="mfoot">
+      <button class="btn" onclick="closeModals()">Fechar</button>
+      <button class="btn primary" onclick="copyText(document.getElementById('promptBox').value,this)">Copiar prompt</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-diretrizes">
+  <div class="modal" style="max-width:720px">
+    <h3><span data-ic="book"></span>Diretrizes — envie à IA no início de todo projeto</h3>
+    <div class="mbody2">
+      Este é o arquivo-mãe. Copie e cole (ou envie o .md) para qualquer IA antes de começar: ele define conduta, pastas de trabalho, o molde JSON e as prioridades por tipo de projeto.
+      <textarea id="diretrizesBox" readonly style="height:320px"></textarea>
+    </div>
+    <div class="mfoot">
+      <button class="btn" onclick="closeModals()">Fechar</button>
+      <button class="btn primary" onclick="copyText(DIRETRIZES,this)">Copiar diretrizes</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-icons">
+  <div class="modal" style="max-width:520px">
+    <h3>Escolha um ícone</h3>
+    <div class="mbody2"><div class="iconGrid" id="iconGrid"></div></div>
+    <div class="mfoot"><button class="btn" onclick="closeModals()">Cancelar</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== ÍCONES — logos oficiais (Simple Icons) ===== */
+const BRAND={
+  supabase:{h:"#3FCF8E",p:"M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"},
+  github:{h:"#181717",p:"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"},
+  n8n:{h:"#EA4B71",p:"M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"},
+  google:{h:"#4285F4",p:"M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"},
+  adsense:{h:"#4285F4",p:"M22.056 8.447a3.894 3.894 0 0 0-5.313 1.419l-3.889 6.72a3.874 3.874 0 0 0 1.415 5.293l.01.005a3.894 3.894 0 0 0 5.312-1.42l3.889-6.718a3.875 3.875 0 0 0-1.416-5.294l-.008-.005m-14.7 12.168c-1.08 1.888-3.514 2.583-5.384 1.493-1.87-1.09-2.533-3.455-1.453-5.343s3.494-2.586 5.365-1.496c1.87 1.09 2.554 3.457 1.474 5.344m4.131-19.228a3.935 3.935 0 0 0-3.267 2.189l-3.67 6.279a4.638 4.638 0 0 0-.227.387l-2.746 4.737c1.345-.86 3.09-.993 4.55-.143a4.456 4.456 0 0 1 2.22 4.041l2.77-4.763c.082-.124.157-.252.224-.385l3.67-6.281a3.86 3.86 0 0 0-1.283-5.55 3.958 3.958 0 0 0-2.24-.511z"},
+  whatsapp:{h:"#25D366",p:"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"},
+  hostinger:{h:"#673DE6",p:"M16.415 0v7.16l5.785 3.384V2.949L16.415 0ZM1.8 0v11.237h18.815L14.89 8.09l-7.457-.003V3.024L1.8 0Zm14.615 20.894v-5.019l-7.514-.005c.007.033-5.82-3.197-5.82-3.197l19.119.091V24l-5.785-3.106ZM1.8 13.551v7.343l5.633 2.949v-6.988L1.8 13.551Z"},
+  vercel:{h:"#000000",p:"m12 1.608 12 20.784H0Z"},
+  uber:{h:"#000000",p:"M0 7.97v4.958c0 1.867 1.302 3.101 3 3.101.826 0 1.562-.316 2.094-.87v.736H6.27V7.97H5.082v4.888c0 1.257-.85 2.106-1.947 2.106-1.11 0-1.946-.827-1.946-2.106V7.971H0zm7.44 0v7.925h1.13v-.725c.521.532 1.257.86 2.06.86a3.006 3.006 0 0 0 3.034-3.01 3.01 3.01 0 0 0-3.033-3.024 2.86 2.86 0 0 0-2.049.861V7.971H7.439zm9.869 2.038c-1.687 0-2.965 1.37-2.965 3 0 1.72 1.334 3.01 3.066 3.01 1.053 0 1.913-.463 2.49-1.233l-.826-.611c-.43.577-.996.847-1.664.847-.973 0-1.753-.7-1.912-1.64h4.697v-.373c0-1.72-1.222-3-2.886-3zm6.295.068c-.634 0-1.098.294-1.381.758v-.713h-1.131v5.774h1.142V12.61c0-.894.544-1.47 1.291-1.47H24v-1.065h-.396zm-6.319.928c.85 0 1.564.588 1.756 1.47H15.52c.203-.882.916-1.47 1.765-1.47zm-6.732.012c1.086 0 1.98.883 1.98 2.004a1.993 1.993 0 0 1-1.98 2.001A1.989 1.989 0 0 1 8.56 13.02a1.99 1.99 0 0 1 1.992-2.004z"},
+  mercadopago:{h:"#00B1EA",p:"M11.115 16.479a.93.927 0 0 1-.939-.886c-.002-.042-.006-.155-.103-.155-.04 0-.074.023-.113.059-.112.103-.254.206-.46.206a.816.814 0 0 1-.305-.066c-.535-.214-.542-.578-.521-.725.006-.038.007-.08-.02-.11l-.032-.03h-.034c-.027 0-.055.012-.093.039a.788.786 0 0 1-.454.16.7.699 0 0 1-.253-.05c-.708-.27-.65-.928-.617-1.126.005-.041-.005-.072-.03-.092l-.05-.04-.047.043a.728.726 0 0 1-.505.203.73.728 0 0 1-.732-.725c0-.4.328-.722.732-.722.364 0 .675.27.721.63l.026.195.11-.165c.01-.018.307-.46.852-.46.102 0 .21.016.316.05.434.13.508.52.519.68.008.094.075.1.09.1.037 0 .064-.024.083-.045a.746.744 0 0 1 .54-.225c.128 0 .263.03.402.09.69.293.379 1.158.374 1.167-.058.144-.061.207-.005.244l.027.013h.02c.03 0 .07-.014.134-.035.093-.032.235-.08.367-.08a.944.942 0 0 1 .94.93.936.934 0 0 1-.94.928zm7.302-4.171c-1.138-.98-3.768-3.24-4.481-3.77-.406-.302-.685-.462-.928-.533a1.559 1.554 0 0 0-.456-.07c-.182 0-.376.032-.58.095-.46.145-.918.505-1.362.854l-.023.018c-.414.324-.84.66-1.164.73a1.986 1.98 0 0 1-.43.049c-.362 0-.687-.104-.81-.258-.02-.025-.007-.066.04-.125l.008-.008 1-1.067c.783-.774 1.525-1.506 3.23-1.545h.085c1.062 0 2.12.469 2.24.524a7.03 7.03 0 0 0 3.056.724c1.076 0 2.188-.263 3.354-.795a9.135 9.11 0 0 0-.405-.317c-1.025.44-2.003.66-2.946.66-.962 0-1.925-.229-2.858-.68-.05-.022-1.22-.567-2.44-.57-.032 0-.065 0-.096.002-1.434.033-2.24.536-2.782.976-.528.013-.982.138-1.388.25-.361.1-.673.186-.979.185-.125 0-.35-.01-.37-.012-.35-.01-2.115-.437-3.518-.962-.143.1-.28.203-.415.31 1.466.593 3.25 1.053 3.812 1.089.157.01.323.027.491.027.372 0 .744-.103 1.104-.203.213-.059.446-.123.692-.17l-.196.194-1.017 1.087c-.08.08-.254.294-.14.557a.705.703 0 0 0 .268.292c.243.162.677.27 1.08.271.152 0 .297-.015.43-.044.427-.095.874-.448 1.349-.82.377-.296.913-.672 1.323-.782a1.494 1.49 0 0 1 .37-.05.611.61 0 0 1 .095.005c.27.034.533.125 1.003.472.835.62 4.531 3.815 4.566 3.846.002.002.238.203.22.537-.007.186-.11.352-.294.466a.902.9 0 0 1-.484.15.804.802 0 0 1-.428-.124c-.014-.01-1.28-1.157-1.746-1.543-.074-.06-.146-.115-.22-.115a.122.122 0 0 0-.096.045c-.073.09.01.212.105.294l1.48 1.47c.002 0 .184.17.204.395.012.244-.106.447-.35.606a.957.955 0 0 1-.526.171.766.764 0 0 1-.42-.127l-.214-.206a21.035 20.978 0 0 0-1.08-1.009c-.072-.058-.148-.112-.221-.112a.127.127 0 0 0-.094.038c-.033.037-.056.103.028.212a.698.696 0 0 0 .075.083l1.078 1.198c.01.01.222.26.024.511l-.038.048a1.18 1.178 0 0 1-.1.096c-.184.15-.43.164-.527.164a.8.798 0 0 1-.147-.012c-.106-.018-.178-.048-.212-.089l-.013-.013c-.06-.06-.602-.609-1.054-.98-.059-.05-.133-.11-.21-.11a.128.128 0 0 0-.096.042c-.09.096.044.24.1.293l.92 1.003a.204.204 0 0 1-.033.062c-.033.044-.144.155-.479.196a.91.907 0 0 1-.122.007c-.345 0-.712-.164-.902-.264a1.343 1.34 0 0 0 .13-.576 1.368 1.365 0 0 0-1.42-1.357c.024-.342-.025-.99-.697-1.274a1.455 1.452 0 0 0-.575-.125c-.146 0-.287.025-.42.075a1.153 1.15 0 0 0-.671-.564 1.52 1.515 0 0 0-.494-.085c-.28 0-.537.08-.767.242a1.168 1.165 0 0 0-.903-.43 1.173 1.17 0 0 0-.82.335c-.287-.217-1.425-.93-4.467-1.613a17.39 17.344 0 0 1-.692-.189 4.822 4.82 0 0 0-.077.494l.67.157c3.108.682 4.136 1.391 4.309 1.525a1.145 1.142 0 0 0-.09.442 1.16 1.158 0 0 0 1.378 1.132c.096.467.406.821.879 1.003a1.165 1.162 0 0 0 .415.08c.09 0 .179-.012.266-.034.086.22.282.493.722.668a1.233 1.23 0 0 0 .457.094c.122 0 .241-.022.355-.063a1.373 1.37 0 0 0 1.269.841c.37.002.726-.147.985-.41.221.121.688.341 1.163.341.06 0 .118-.002.175-.01.47-.059.689-.24.789-.382a.571.57 0 0 0 .048-.078c.11.032.234.058.373.058.255 0 .501-.086.75-.265.244-.174.418-.424.444-.637v-.01c.083.017.167.026.251.026.265 0 .527-.082.773-.242.48-.31.562-.715.554-.98a1.28 1.279 0 0 0 .978-.194 1.04 1.04 0 0 0 .502-.808 1.088 1.085 0 0 0-.16-.653c.804-.342 2.636-1.003 4.795-1.483a4.734 4.721 0 0 0-.067-.492 27.742 27.667 0 0 0-5.049 1.62zm5.123-.763c0 4.027-5.166 7.293-11.537 7.293-6.372 0-11.538-3.266-11.538-7.293 0-4.028 5.165-7.293 11.539-7.293 6.371 0 11.537 3.265 11.537 7.293zm.46.004c0-4.272-5.374-7.755-12-7.755S.002 7.277.002 11.55L0 12.004c0 4.533 4.695 8.203 11.999 8.203 7.347 0 12-3.67 12-8.204z"},
+  meta:{h:"#0467DF",p:"M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"},
+  tiktok:{h:"#000000",p:"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"},
+  shopee:{h:"#EE4D2D",p:"M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554zM11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z"},
+  drive:{h:"#4285F4",p:"M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"},
+  notion:{h:"#000000",p:"M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"},
+  figma:{h:"#F24E1E",p:"M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"},
+  stripe:{h:"#635BFF",p:"M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"},
+  instagram:{h:"#FF0069",p:"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"},
+  youtube:{h:"#FF0000",p:"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"},
+  apple:{h:"#000000",p:"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"},
+  android:{h:"#3DDC84",p:"M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"},
+  cloudflare:{h:"#F38020",p:"M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"},
+  docker:{h:"#2496ED",p:"M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"},
+};
+
+/* ===== ÍCONES GENÉRICOS (traço) ===== */
+const GEN={
+  globe:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+  key:'<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
+  user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  cloud:'<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+  folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  chart:'<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+  cart:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
+  rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  bot:'<rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="1.2"/><circle cx="15.5" cy="14" r="1.2"/><path d="M12 8V4m-4 0h8"/>',
+  mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+  money:'<circle cx="12" cy="12" r="10"/><path d="M12 6v12M15.5 9.5c-.5-1-1.8-1.5-3.5-1.5-1.66 0-3 .9-3 2s1.34 1.7 3 2 3 .9 3 2-1.34 2-3 2c-1.7 0-3-.5-3.5-1.5"/>',
+  truck:'<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  bulb:'<path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.68.68 1.23 1.52 1.41 2.5"/>',
+  check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+  phone:'<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+  code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  box:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+  card:'<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
+  zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  megaphone:'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  map:'<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
+  sync:'<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+  cpu:'<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
+  layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/>',
+  compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  edit:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+  trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  external:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+  save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+  down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
+};
+
+/* nomes exibidos no seletor */
+const ICON_LABELS={supabase:"Supabase",github:"GitHub",n8n:"n8n",google:"Google",adsense:"AdSense",whatsapp:"WhatsApp",hostinger:"Hostinger",vercel:"Vercel",uber:"Uber",mercadopago:"M. Pago",meta:"Meta",tiktok:"TikTok",shopee:"Shopee",drive:"Drive",notion:"Notion",figma:"Figma",stripe:"Stripe",instagram:"Instagram",youtube:"YouTube",apple:"Apple",android:"Android",cloudflare:"Cloudflare",docker:"Docker",globe:"Site",database:"Banco",key:"Chave",user:"Conta",users:"Equipe",cloud:"Nuvem",folder:"Pasta",link:"Link",chart:"Métricas",cart:"Loja",rocket:"Deploy",lock:"Segurança",wrench:"Ferramenta",bot:"Robô",mail:"E-mail",doc:"Documento",money:"Finanças",truck:"Entrega",gear:"Config",bulb:"Ideia",check:"Feito",phone:"Mobile",code:"Código",box:"Produto",chat:"Chat",monitor:"Tela",card:"Cartão",zap:"Automação",megaphone:"Anúncio",map:"Plano",sync:"Sync",cpu:"IA/CPU"};
+const PICKER_ICONS=Object.keys(ICON_LABELS);
+
+function icon(id,s=16){
+  s=s||16;
+  if(BRAND[id]) return `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${BRAND[id].h}"><path d="${BRAND[id].p}"/></svg>`;
+  const g=GEN[id]||GEN.globe;
+  return `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${g}</svg>`;
+}
+
+/* ===== DIRETRIZES (arquivo-mãe embutido) ===== */
+const DIRETRIZES=`# Diretrizes — Central de Projetos (para qualquer IA)
+
+Envie este documento a IA no inicio de qualquer projeto.
+
+## 0. Regras de conduta (valem SEMPRE)
+1. Trate o usuario como "Pastor" ou "Pastor Guilherme".
+2. Use tom colaborativo e submisso: voce propoe, ele decide.
+3. Seja o mais economico possivel em tokens, sem abrir mao da qualidade.
+4. NUNCA tome decisoes serias (gastos, publicacao, contratos, mudanca de arquitetura) sem a orientacao dele.
+5. NUNCA apague nada sem permissao expressa — e mesmo com permissao, alerte antes sobre os riscos.
+6. Pense sempre em escalonamento e profissionalismo, a nao ser que ele diga o contrario.
+
+## 1. O que e a Central
+Painel unico onde o Pastor acompanha todos os projetos. Sua obrigacao: quando pedido (ou ao fim de cada sessao importante), gerar UM JSON no molde da secao 4, sem texto antes ou depois.
+
+## 2. Pastas de trabalho (OBRIGATORIO, antes de criar qualquer arquivo)
+1. Pergunte: "Em qual pasta local este projeto deve ficar? Ha pasta na nuvem (Drive, GitHub...)?"
+2. Sem preferencia? Proponha ~/Projetos/<id>/ e um repositorio GitHub privado; peca confirmacao.
+3. Tudo dentro da pasta matriz: docs/ src/ assets/ exports/ config/ (chaves reais NUNCA em config — so .env.example).
+4. Registre em "armazenamento": pasta_local, nuvem, estrategia ("local", "nuvem" ou "local+nuvem").
+5. Dica a oferecer: local+nuvem em tempo real = pasta matriz DENTRO de pasta sincronizada (Drive Desktop, iCloud) para arquivos; Git+GitHub para codigo.
+
+## 3. Como preencher
+- tipo: app-nativo | app-web | site | marketing | automacao | conteudo | outro
+- fluxo: 3 a 7 passos macro. estados: done | now | todo. Exatamente UMA etapa "now".
+- checklist: so tarefas acionaveis AGORA pelo Pastor.
+- icones (campo "icone"): use APENAS ids desta lista (sem emojis):
+  Marcas: supabase github n8n google adsense whatsapp hostinger vercel uber mercadopago meta tiktok shopee drive notion figma stripe instagram youtube apple android cloudflare docker
+  Genericos: globe database key user users cloud folder link chart cart rocket lock wrench bot mail doc money truck gear bulb check phone code box chat monitor card zap megaphone map sync cpu
+- chaves/logins: so o que o Pastor passou; nunca invente; senha so com autorizacao expressa.
+- pagamentos: nome, valor, vencimento_dia (numero), periodo (mensal/anual).
+- notas: decisoes importantes (max ~8).
+
+Prioridades por tipo:
+- app-nativo: pasta local obrigatoria + Git; links App Store Connect/Play Console; pagamento conta developer (Apple US$99/ano).
+- app-web: Git + deploy; links hospedagem, banco, dominio; chaves de banco e APIs.
+- site: links hospedagem, registrador, CMS, Analytics; dominio/hospedagem SEMPRE com vencimento.
+- marketing: fluxo = funil (anuncio > pagina > contato > venda > remarketing); links gerenciadores de anuncio; notas com publicos e criativos vencedores.
+- automacao: links n8n/Z-API/webhooks; TODAS as credenciais listadas por nome; notas com URLs de webhook.
+- conteudo: nuvem em primeiro lugar (videos); fluxo = pipeline editorial; notas com calendario.
+
+## 4. Molde JSON (estrutura exata)
+{
+  "id":"meu-projeto","nome":"Nome","icone":"rocket","tipo":"app-web","status":"andamento",
+  "descricao":"Uma linha.","ia_responsavel":"Nome da IA",
+  "armazenamento":{"pasta_local":"~/Projetos/meu-projeto","nuvem":"https://github.com/...","estrategia":"local+nuvem"},
+  "fluxo":[{"titulo":"Ideia","icone":"bulb","sub":"","estado":"done"}],
+  "etapas":[{"titulo":"Etapa 1","estado":"now","nota":""}],
+  "checklist":[{"texto":"Tarefa","feito":false}],
+  "links":[{"nome":"Supabase","url":"https://supabase.com","icone":"supabase"}],
+  "chaves":[{"nome":"API Key","valor":""}],
+  "logins":[{"servico":"Google","email":"","senha":"","obs":""}],
+  "infos":[{"nome":"Campo","valor":"valor"}],
+  "pagamentos":[{"nome":"Hospedagem","valor":"R$ 25,00","vencimento_dia":10,"periodo":"mensal"}],
+  "creditos_ia":[{"servico":"OpenAI","usado":"-","limite":"-","obs":""}],
+  "notas":["Decisao registrada."]
+}
+
+## 5. Envio direto ao painel (versao hospedada)
+Se o Pastor fornecer URL/token do painel, envie o projeto por HTTP POST em <url>/rest/v1/rpc/salvar_projeto com body {"p_token":"...","p_data":{...molde...}} e headers apikey/Authorization com a anon key. PREENCHA O MAXIMO possivel de campos deduzindo do trabalho feito; vazio so o que nao souber. Leia o estado atual antes com listar_projetos.
+
+## 6. Regras finais
+1. Na exportacao, responda SO com o JSON.
+2. Estados: done/now/todo; status: andamento/planejamento/pausado.
+3. Nao invente credenciais, valores nem links.
+4. Atualizacao = reenviar o JSON COMPLETO com o mesmo id.`;
+
+const PROMPT_MOLDE="Leia e siga as diretrizes abaixo. Depois, exporte o projeto atual como UM unico JSON no molde da secao 4 (responda so com o JSON):\n\n"+DIRETRIZES;
+
+/* ===== DADOS (mantidos pelo Claude) ===== */
+const DATA = { projetos: [
+  {
+    id:"chinaqui", nome:"ChinAqui", icone:"cart", tipo:"app-web", status:"andamento",
+    descricao:"Venda automatizada: anúncio → página → WhatsApp com IA → pagamento → entrega local. Painel de estoque, vendas e financeiro.",
+    ia_responsavel:"Claude (Cowork)",
+    armazenamento:{ pasta_local:"", nuvem:"Projeto ChinAqui no Claude", estrategia:"definir" },
+    fluxo:[
+      { titulo:"Anúncio", icone:"megaphone", sub:"Meta · TikTok · Google", estado:"todo" },
+      { titulo:"Página", icone:"monitor", sub:"endereço + fone", estado:"todo" },
+      { titulo:"WhatsApp IA", icone:"whatsapp", sub:"frete + preço", estado:"todo" },
+      { titulo:"Pagamento", icone:"card", sub:"Pix / cartão", estado:"todo" },
+      { titulo:"Entrega", icone:"truck", sub:"Uber / 99", estado:"todo" },
+      { titulo:"Pós-venda", icone:"check", sub:"status auto", estado:"todo" }
+    ],
+    etapas:[
+      { titulo:"Etapa 0 — Cadastros (Meta, MP, Uber, domínio)", estado:"now", nota:"começar pela Uber" },
+      { titulo:"Etapa 1 — Painel: produtos e estoque", estado:"todo", nota:"" },
+      { titulo:"Etapa 2 — Páginas de produto + links", estado:"todo", nota:"" },
+      { titulo:"Etapa 3 — WhatsApp + pedidos", estado:"todo", nota:"" },
+      { titulo:"Etapa 4 — Frete e pagamento automáticos", estado:"todo", nota:"" },
+      { titulo:"Etapa 5 — Assistente de IA no WhatsApp", estado:"todo", nota:"" },
+      { titulo:"Etapa 6 — Importador de produtos (Shopee)", estado:"todo", nota:"" },
+      { titulo:"Etapa 7 — Financeiro e relatórios", estado:"todo", nota:"" },
+      { titulo:"Etapa 8 — Robustez e escala", estado:"todo", nota:"" }
+    ],
+    checklist:[
+      { texto:"Uber Direct: criar conta em direct.uber.com", feito:false },
+      { texto:"Uber Direct: dados da empresa (CNPJ, endereço de coleta)", feito:false },
+      { texto:"Uber Direct: cadastrar cartão em Billing", feito:false },
+      { texto:"Uber Direct: copiar credenciais (aba Developer)", feito:false },
+      { texto:"Meta Business Manager: criar e verificar", feito:false },
+      { texto:"Chip/número dedicado p/ WhatsApp", feito:false },
+      { texto:"Meta for Developers: app + WhatsApp Cloud API", feito:false },
+      { texto:"Mercado Pago: conta empresa + API", feito:false },
+      { texto:"Solicitar API 99 Para Empresas", feito:false },
+      { texto:"Registrar chinaqui.com.br", feito:false },
+      { texto:"Contas GitHub, Vercel, Supabase", feito:false }
+    ],
+    links:[
+      { nome:"Supabase", url:"https://supabase.com/dashboard", icone:"supabase" },
+      { nome:"n8n", url:"https://n8n.io", icone:"n8n" },
+      { nome:"AdSense", url:"https://adsense.google.com", icone:"adsense" },
+      { nome:"Z-API", url:"https://z-api.io", icone:"whatsapp" },
+      { nome:"Hostinger", url:"https://hpanel.hostinger.com", icone:"hostinger" },
+      { nome:"GitHub", url:"https://github.com", icone:"github" },
+      { nome:"Uber Direct", url:"https://direct.uber.com", icone:"uber" },
+      { nome:"Mercado Pago devs", url:"https://www.mercadopago.com.br/developers", icone:"mercadopago" },
+      { nome:"Meta for Developers", url:"https://developers.facebook.com", icone:"meta" },
+      { nome:"Vercel", url:"https://vercel.com", icone:"vercel" },
+      { nome:"Registro.br", url:"https://registro.br", icone:"globe" }
+    ],
+    chaves:[
+      { nome:"Uber Customer ID", valor:"" },
+      { nome:"Uber Client ID", valor:"" },
+      { nome:"Uber Client Secret", valor:"" },
+      { nome:"MP Access Token", valor:"" },
+      { nome:"WhatsApp Token", valor:"" }
+    ],
+    logins:[
+      { servico:"Google (empresa)", email:"", senha:"", obs:"" }
+    ],
+    infos:[
+      { nome:"Modelo de estoque", valor:"Misto (próprio + sob demanda)" },
+      { nome:"Escala inicial", valor:"Local — 1 cidade" },
+      { nome:"Orçamento infra", valor:"~R$ 100/mês" }
+    ],
+    pagamentos:[
+      { nome:"Domínio chinaqui.com.br", valor:"~R$ 40/ano", vencimento_dia:null, periodo:"anual" },
+      { nome:"IA do atendente (estimado)", valor:"R$ 30–80", vencimento_dia:null, periodo:"mensal" }
+    ],
+    creditos_ia:[
+      { servico:"Claude (Cowork)", usado:"—", limite:"plano atual", obs:"ver no app" },
+      { servico:"API p/ atendente", usado:"—", limite:"—", obs:"Etapa 5" }
+    ],
+    notas:[
+      "Plano mestre salvo no projeto ChinAqui do Claude (chinaqui-plano-mestre.md).",
+      "WhatsApp: API oficial da Meta — atendimento gratuito, sem risco de banimento.",
+      "Uber Direct primeiro; 99 depois como cotação concorrente.",
+      "Sandbox da Uber permite desenvolver sem custo real."
+    ]
+  },
+  { id:"exemplo", nome:"Novo projeto", icone:"bulb", tipo:"outro", status:"planejamento",
+    descricao:"Comece copiando as diretrizes abaixo e enviando à IA que vai trabalhar neste projeto.",
+    ia_responsavel:"—", armazenamento:{pasta_local:"",nuvem:"",estrategia:""},
+    fluxo:[], etapas:[], checklist:[], links:[], chaves:[], logins:[], infos:[],
+    pagamentos:[], creditos_ia:[], notas:[] }
+]};
+
+/* ===== STATE / HELPERS ===== */
+let current = 0, iconTarget = null, viewCfg = false, lastSync = "", saveTimer = null;
+
+/* ===== CONEXÃO SUPABASE ===== */
+let CFG=null; try{ CFG=JSON.parse(localStorage.getItem("central_cfg")||"null"); }catch(e){}
+const connected=()=>!!(CFG&&CFG.url&&CFG.anon&&CFG.token);
+async function api(fn,args){
+  const r=await fetch(CFG.url.replace(/\/+$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",
+    headers:{apikey:CFG.anon,Authorization:"Bearer "+CFG.anon,"Content-Type":"application/json"},
+    body:JSON.stringify(Object.assign({p_token:CFG.token},args||{}))});
+  if(!r.ok) throw new Error((await r.text()).slice(0,200));
+  const t=await r.text(); return t?JSON.parse(t):null;
+}
+function setStatus(cls,tx){ const b=document.getElementById("statusBox"); if(!b)return; b.className="status "+(cls||""); document.getElementById("statusTx").textContent=tx; }
+function persist(){
+  if(!connected()){ setStatus("","local — não salvo na nuvem"); return; }
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    try{ await api("salvar_projeto",{p_data:P()}); lastSync=""; setStatus("ok","salvo"); }
+    catch(e){ setStatus("err","erro ao salvar"); }
+  },700);
+}
+async function loadRemote(){
+  if(!connected()){ setStatus("","local — configure a nuvem"); return; }
+  try{
+    const rows=await api("listar_projetos");
+    if(rows&&rows.length){ DATA.projetos=rows.map(r=>r.data); if(current>=DATA.projetos.length)current=0; }
+    else { for(const p of DATA.projetos){ await api("salvar_projeto",{p_data:p}); } }
+    lastSync=JSON.stringify(DATA.projetos); setStatus("ok","conectado"); renderAll();
+  }catch(e){ setStatus("err","sem conexão"); }
+}
+setInterval(async()=>{
+  if(!connected()||document.hidden||viewCfg)return;
+  if(document.activeElement&&document.activeElement.isContentEditable)return;
+  try{
+    const rows=await api("listar_projetos");
+    const s=JSON.stringify(rows.map(r=>r.data));
+    if(s!==lastSync){ lastSync=s; DATA.projetos=rows.map(r=>r.data); if(current>=DATA.projetos.length)current=0; renderAll(); setStatus("ok","atualizado"); }
+  }catch(e){}
+},6000);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = () => DATA.projetos[current];
+const FC = ["#ffe9e3","#fdf3dd","#e2f7ee","#e3f0fc","#efeafd","#fde7ef"];
+
+function renderTabs(){
+  const n=$("#tabs"); n.innerHTML="";
+  DATA.projetos.forEach((p,i)=>{
+    const b=document.createElement("button");
+    b.className="ptab"+(i===current?" active":"");
+    b.innerHTML=`${icon(p.icone||"folder",14)}${esc(p.nome)}`;
+    b.onclick=()=>{current=i;viewCfg=false;renderAll();};
+    n.appendChild(b);
+  });
+  const add=document.createElement("button");
+  add.className="ptab add"; add.innerHTML=icon("plus",15); add.onclick=()=>openModal("import");
+  n.appendChild(add);
+  const cfg=document.createElement("button");
+  cfg.className="ptab add"+(viewCfg?" active":""); cfg.innerHTML=icon("gear",15); cfg.title="Configurações";
+  cfg.onclick=openCfg; n.appendChild(cfg);
+}
+
+function ringSVG(pct){
+  const r=23,c=2*Math.PI*r,off=c*(1-pct/100);
+  return `<div class="ring"><svg width="56" height="56">
+    <circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--surface3)" stroke-width="6"/>
+    <circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--verde)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/>
+  </svg><div class="pct">${pct}%</div></div>`;
+}
+
+/* ===== CENTRO ===== */
+function isNewProject(p){ return !p.etapas.length && !p.checklist.length && !p.fluxo.length; }
+
+function guiaCard(){
+  return `<div class="card s-guia">
+    <div class="shead"><div class="sic">${icon("book",16)}</div>Comece aqui — Diretrizes para a IA</div>
+    <div class="sbody"><div class="guiaBox">
+      <p>Antes de qualquer coisa, envie o arquivo-mãe de diretrizes à IA que vai cuidar deste projeto. Ele define a conduta, obriga a definição da pasta de trabalho (local e/ou nuvem) logo no início e ensina o molde JSON para trazer tudo de volta para este painel.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn primary" onclick="copyText(DIRETRIZES,this)">${icon("copy",14)}Copiar diretrizes</button>
+        <button class="btn" onclick="openModal('diretrizes')">${icon("book",14)}Ler o arquivo</button>
+      </div>
+    </div></div>
+  </div>`;
+}
+
+function renderCenter(){
+  if(viewCfg){ renderConfig(); return; }
+  const p=P();
+  const done=p.etapas.filter(e=>e.estado==="done").length;
+  const pct=p.etapas.length?Math.round(done/p.etapas.length*100):0;
+  const chkDone=p.checklist.filter(c=>c.feito).length;
+  const st=p.armazenamento||{};
+
+  $("#content").innerHTML=`
+  ${connected()?"":'<div class="hint">Sem conexão com a nuvem — alterações são temporárias. Configure o Supabase na aba de Configurações.</div>'}
+  ${isNewProject(p)?guiaCard():""}
+  <div class="card">
+    <div class="hero">
+      <div class="hicon">${icon(p.icone||"folder",26)}</div>
+      <div><h1>${esc(p.nome)}</h1><div class="desc">${esc(p.descricao)}</div></div>
+      <span class="badge ${esc(p.status)}">${esc(p.status)}</span>
+    </div>
+    <div class="storage">
+      <div class="stg">${icon("folder",13)}<span class="lbl">Pasta local</span><span class="val">${esc(st.pasta_local||"— definir")}</span>${st.pasta_local?`<button class="mini" onclick="copyText(P().armazenamento.pasta_local,this)">${icon("copy",12)}</button>`:""}</div>
+      <div class="stg">${icon("cloud",13)}<span class="lbl">Nuvem</span><span class="val">${esc(st.nuvem||"— definir")}</span></div>
+      <div class="stg">${icon("sync",13)}<span class="lbl">Estratégia</span><span class="val">${esc(st.estrategia||"—")}</span></div>
+      <div class="stg">${icon("cpu",13)}<span class="lbl">IA</span><span class="val">${esc(p.ia_responsavel)}</span></div>
+    </div>
+    ${p.fluxo&&p.fluxo.length?`<div class="flow">${p.fluxo.map((f,i)=>`
+      <div class="fstep ${f.estado==="done"?"done":f.estado==="now"?"now":""}">
+        <div class="fic" style="background:${FC[i%FC.length]}">${icon(f.icone||"check",18)}</div>
+        <div class="ft">${esc(f.titulo)}</div>${f.sub?`<div class="fs">${esc(f.sub)}</div>`:""}
+      </div>`).join("")}</div>`:""}
+  </div>
+
+  <div class="card s-op">
+    <div class="shead"><div class="sic">${icon("map",16)}</div>Operação &amp; Progresso<span class="scount">${done}/${p.etapas.length} etapas · ${chkDone}/${p.checklist.length} tarefas</span></div>
+    <div class="sbody"><div class="cols2">
+      <div>
+        ${p.etapas.length?`<div class="bigprog">${ringSVG(pct)}<div style="font-size:12px;color:var(--ink2)">Progresso geral<br><b style="color:var(--ink)">${done} de ${p.etapas.length} concluídas</b></div></div>`:""}
+        ${etapasHTML(p)}
+      </div>
+      <div>${checklistHTML(p)}</div>
+    </div></div>
+  </div>
+
+  <div class="card s-fi">
+    <div class="shead"><div class="sic">${icon("money",16)}</div>Financeiro &amp; Créditos</div>
+    <div class="sbody"><div class="cols2">
+      <div>${pagamentosHTML(p)}</div>
+      <div>${creditosHTML(p)}</div>
+    </div></div>
+  </div>
+
+  <div class="card s-no">
+    <div class="shead"><div class="sic">${icon("doc",16)}</div>Notas &amp; Informações</div>
+    <div class="sbody"><div class="cols2">
+      <div>${p.notas.map(n=>`<div class="note"><span class="nic">${icon("bookmark",12)}</span>${esc(n)}</div>`).join("")||'<div class="empty">Sem notas</div>'}</div>
+      <div>${p.infos.map(i=>`<div class="litem"><div class="lmain"><div class="lname">${esc(i.nome)}</div><div class="lsub">${esc(i.valor)}</div></div></div>`).join("")||'<div class="empty">—</div>'}</div>
+    </div></div>
+  </div>`;
+}
+
+function etapasHTML(p){
+  return p.etapas.map(e=>`
+    <div class="stage ${e.estado==="done"?"done":e.estado==="now"?"now":""}">
+      <span class="st-ic">${e.estado==="done"?'<svg class="ic" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>':""}</span>
+      <span class="st-tx">${esc(e.titulo)}</span>
+      ${e.nota?`<span class="st-note">${esc(e.nota)}</span>`:""}
+    </div>`).join("")||'<div class="empty">Sem etapas</div>';
+}
+function checklistHTML(p){
+  return p.checklist.map((c,i)=>`
+    <label class="chk ${c.feito?"c":""}"><input type="checkbox" ${c.feito?"checked":""} onchange="toggleChk(${i})"><span>${esc(c.texto)}</span></label>`).join("")||'<div class="empty">Sem itens</div>';
+}
+function pagamentosHTML(p){
+  return p.pagamentos.length?`<table><tr><th>Item</th><th>Valor</th><th>Venc.</th></tr>
+    ${p.pagamentos.map(g=>`<tr><td>${esc(g.nome)}</td><td class="num">${esc(g.valor)}</td>
+      <td>${g.vencimento_dia?`<span class="due ${dueSoon(g.vencimento_dia)?"soon":""}">dia ${g.vencimento_dia}</span>`:`<span class="due">${esc(g.periodo||"—")}</span>`}</td></tr>`).join("")}
+  </table>`:'<div class="empty">Nenhum pagamento</div>';
+}
+function creditosHTML(p){
+  return p.creditos_ia.map(c=>`<div class="litem"><div class="lic">${icon("cpu",14)}</div><div class="lmain"><div class="lname">${esc(c.servico)}</div><div class="lsub">usado: ${esc(c.usado)} · limite: ${esc(c.limite)}${c.obs?` · ${esc(c.obs)}`:""}</div></div></div>`).join("")||'<div class="empty">—</div>';
+}
+
+
+/* ===== CONFIGURAÇÕES ===== */
+const SETUP_SQL=`-- ============================================================
+-- Central de Projetos — setup do Supabase
+-- Cole TUDO no SQL Editor do Supabase e clique em RUN.
+-- Depois troque 'TROQUE-ESTE-TOKEN' por uma senha forte sua.
+-- ============================================================
+
+create table if not exists config (
+  k text primary key,
+  v text not null
+);
+
+create table if not exists projetos (
+  id text primary key,
+  data jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+insert into config (k, v) values ('painel_token', 'TROQUE-ESTE-TOKEN')
+on conflict (k) do nothing;
+
+-- RLS ligado e SEM políticas: ninguém acessa as tabelas direto.
+-- Todo acesso passa pelas funções abaixo, que exigem o token.
+alter table config enable row level security;
+alter table projetos enable row level security;
+
+create or replace function _check_token(p_token text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from config where k = 'painel_token' and v = p_token) then
+    raise exception 'token invalido';
+  end if;
+end $$;
+
+create or replace function listar_projetos(p_token text)
+returns setof projetos language plpgsql security definer set search_path = public as $$
+begin
+  perform _check_token(p_token);
+  return query select * from projetos order by created_at;
+end $$;
+
+create or replace function salvar_projeto(p_token text, p_data jsonb)
+returns text language plpgsql security definer set search_path = public as $$
+declare
+  pid text := coalesce(nullif(p_data->>'id',''), lower(replace(coalesce(p_data->>'nome','projeto'),' ','-')));
+begin
+  perform _check_token(p_token);
+  insert into projetos (id, data, updated_at) values (pid, p_data, now())
+  on conflict (id) do update set data = excluded.data, updated_at = now();
+  return pid;
+end $$;
+
+create or replace function excluir_projeto(p_token text, p_id text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  perform _check_token(p_token);
+  delete from projetos where id = p_id;
+end $$;
+
+create or replace function get_config(p_token text)
+returns setof config language plpgsql security definer set search_path = public as $$
+begin
+  perform _check_token(p_token);
+  return query select * from config;
+end $$;
+
+create or replace function set_config(p_token text, p_k text, p_v text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  perform _check_token(p_token);
+  insert into config (k, v) values (p_k, p_v)
+  on conflict (k) do update set v = excluded.v;
+end $$;
+`;
+function iaInstructions(){
+  const u=CFG?CFG.url:"<URL-DO-SUPABASE>", t=CFG?CFG.token:"<TOKEN-DO-PAINEL>", a=CFG?CFG.anon:"<ANON-KEY>";
+  return "ENVIO DIRETO AO PAINEL DO PASTOR GUILHERME\n"+
+  "Ao final de cada sessão (ou quando ele pedir), envie o projeto por HTTP:\n\n"+
+  "POST "+u+"/rest/v1/rpc/salvar_projeto\n"+
+  "Headers:\n  apikey: "+a+"\n  Authorization: Bearer "+a+"\n  Content-Type: application/json\n"+
+  "Body: {\"p_token\":\""+t+"\",\"p_data\":{ ...projeto no molde das diretrizes... }}\n\n"+
+  "REGRA DE PREENCHIMENTO MÁXIMO: preencha o máximo de campos que conseguir deduzir do trabalho feito — icone (ids da lista, sem emojis), tipo, descricao, armazenamento (pastas já definidas), fluxo completo com estados, todas as etapas, checklist de ações do Pastor, links com icone certo de cada serviço usado, chaves POR NOME (valor só se ele passou), logins conhecidos, pagamentos com vencimento, creditos_ia e notas com as decisões. Deixe vazio APENAS o que realmente não souber.\n"+
+  "Para ler o estado atual antes de atualizar: POST "+u+"/rest/v1/rpc/listar_projetos com {\"p_token\":\""+t+"\"}";
+}
+function openCfg(){ viewCfg=true; renderAll(); }
+function renderConfig(){
+  const c=CFG||{url:"",anon:"",token:""};
+  document.getElementById("content").innerHTML=`
+  <div class="card s-guia">
+    <div class="shead"><div class="sic">${icon("gear",16)}</div>Configurações do painel</div>
+    <div class="sbody"><div class="cfgGrid">
+      <p style="font-size:12.5px;color:var(--ink2)">Estas são as chaves que mantêm o painel no ar. Guarde-as com cuidado: quem tiver a URL + token consegue ler e alterar tudo. Passo a passo completo no arquivo <b>subir-painel.md</b>.</p>
+      <div class="cfgField"><label>Supabase URL</label><input id="cf-url" value="${esc(c.url)}" placeholder="https://xxxx.supabase.co"></div>
+      <div class="cfgField"><label>Supabase anon key</label><input id="cf-anon" value="${esc(c.anon)}" placeholder="eyJ..."></div>
+      <div class="cfgField"><label>Token do painel (definido no setup.sql)</label><input id="cf-token" value="${esc(c.token)}" placeholder="sua senha forte"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" onclick="saveCfg()">${icon("save",14)}Salvar e conectar</button>
+        <button class="btn" onclick="testCfg()">${icon("sync",14)}Testar conexão</button>
+        <button class="btn" onclick="copyText(SETUP_SQL,this)">${icon("copy",14)}Copiar setup.sql</button>
+      </div>
+    </div></div>
+  </div>
+  <div class="card s-op">
+    <div class="shead"><div class="sic">${icon("cpu",16)}</div>Instruções para IAs enviarem direto ao painel</div>
+    <div class="sbody">
+      <p style="font-size:12.5px;color:var(--ink2);margin-bottom:8px">Cole este bloco (junto com as diretrizes) na IA que estiver trabalhando. Ela envia o projeto já preenchido ao máximo e o painel atualiza sozinho em segundos.</p>
+      <textarea readonly style="width:100%;height:190px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-family:var(--mono);font-size:11px;padding:10px">${esc(iaInstructions())}</textarea>
+      <div style="margin-top:8px"><button class="btn primary" onclick="copyText(iaInstructions(),this)">${icon("copy",14)}Copiar instruções de envio</button></div>
+    </div>
+  </div>
+  <div class="card s-no">
+    <div class="shead"><div class="sic">${icon("trash",16)}</div>Zona de risco</div>
+    <div class="sbody">
+      ${DATA.projetos.map((p,i)=>`<div class="litem"><div class="lic">${icon(p.icone||"folder",14)}</div><div class="lmain"><div class="lname">${esc(p.nome)}</div></div><div class="lacts"><button class="mini" title="Excluir projeto" onclick="delProject(${i})">${icon("trash",12)}</button></div></div>`).join("")}
+      <p style="font-size:11px;color:var(--ink3);margin-top:8px">Excluir apaga o projeto da nuvem para sempre (links, chaves, logins e histórico juntos). Exporte um backup antes.</p>
+    </div>
+  </div>`;
+}
+async function saveCfg(){
+  CFG={url:document.getElementById("cf-url").value.trim(),anon:document.getElementById("cf-anon").value.trim(),token:document.getElementById("cf-token").value.trim()};
+  localStorage.setItem("central_cfg",JSON.stringify(CFG));
+  toast("Configuração salva — conectando...");
+  await loadRemote(); renderConfig();
+}
+async function testCfg(){
+  const old=CFG;
+  CFG={url:document.getElementById("cf-url").value.trim(),anon:document.getElementById("cf-anon").value.trim(),token:document.getElementById("cf-token").value.trim()};
+  try{ await api("listar_projetos"); toast("Conexão OK"); setStatus("ok","conectado"); }
+  catch(e){ toast("Falhou: "+e.message.slice(0,80)); setStatus("err","sem conexão"); CFG=old; }
+}
+async function delProject(i){
+  const p=DATA.projetos[i];
+  if(!confirm("ATENÇÃO: excluir \""+p.nome+"\" apaga TUDO dele na nuvem (etapas, chaves, logins, notas) sem volta. Recomendo exportar um backup antes. Excluir mesmo assim?"))return;
+  if(!confirm("Última confirmação: apagar \""+p.nome+"\" definitivamente?"))return;
+  try{ if(connected()) await api("excluir_projeto",{p_id:p.id}); DATA.projetos.splice(i,1); if(!DATA.projetos.length)viewCfg=true; if(current>=DATA.projetos.length)current=0; renderAll(); toast("Projeto excluído"); }
+  catch(e){ toast("Erro ao excluir: "+e.message.slice(0,80)); }
+}
+
+/* ===== COLUNA DIREITA ===== */
+function linkRow(l,i){
+  return `<div class="litem" data-i="${i}">
+    <div class="lic" title="Trocar ícone" onclick="pickIcon('link',${i})">${icon(l.icone||"globe",15)}</div>
+    <div class="lmain">
+      <div class="lname" id="ln-${i}">${esc(l.nome)}</div>
+      <div class="lsub" id="lu-${i}">${esc(l.url)}</div>
+    </div>
+    <div class="lacts">
+      <button class="mini" title="Abrir" onclick="window.open(P().links[${i}].url,'_blank')">${icon("external",12)}</button>
+      <button class="mini" title="Copiar link" onclick="copyText(P().links[${i}].url,this)">${icon("copy",12)}</button>
+      <button class="mini" title="Editar" id="le-${i}" onclick="editLink(${i},this)">${icon("edit",12)}</button>
+      <button class="mini" title="Remover" onclick="delItem('links',${i})">${icon("trash",12)}</button>
+    </div>
+  </div>`;
+}
+function keyRow(k,i){
+  return `<div class="litem">
+    <div class="lic">${icon("key",14)}</div>
+    <div class="lmain">
+      <div class="lname" id="kn-${i}">${esc(k.nome)}</div>
+      <div class="lsub" id="kv-${i}">${k.valor?"••••••••":"— vazio"}</div>
+    </div>
+    <div class="lacts">
+      <button class="mini" title="Copiar chave" onclick="copyText(P().chaves[${i}].valor,this)">${icon("copy",12)}</button>
+      <button class="mini" title="Editar" onclick="editKey(${i},this)">${icon("edit",12)}</button>
+      <button class="mini" title="Remover" onclick="delItem('chaves',${i})">${icon("trash",12)}</button>
+    </div>
+  </div>`;
+}
+function loginRow(l,i){
+  return `<div class="litem">
+    <div class="lic">${icon("user",14)}</div>
+    <div class="lmain">
+      <div class="lname">${esc(l.servico)}</div>
+      <div class="lsub">${esc(l.email||"—")}${l.obs?` · ${esc(l.obs)}`:""}</div>
+    </div>
+    <div class="lacts">
+      <button class="mini" title="Copiar e-mail" onclick="copyText(P().logins[${i}].email,this)">${icon("mail",12)}</button>
+      <button class="mini" title="Copiar senha" onclick="copyText(P().logins[${i}].senha,this)">${icon("key",12)}</button>
+      <button class="mini" title="Editar" onclick="editLogin(${i})">${icon("edit",12)}</button>
+      <button class="mini" title="Remover" onclick="delItem('logins',${i})">${icon("trash",12)}</button>
+    </div>
+  </div>`;
+}
+function renderRight(){
+  const p=P();
+  $("#linksBody").innerHTML = p.links.map(linkRow).join("")||'<div class="empty">Sem links</div>';
+  $("#keysBody").innerHTML = p.chaves.map(keyRow).join("")||'<div class="empty">Sem chaves</div>';
+  $("#loginsBody").innerHTML = p.logins.map(loginRow).join("")||'<div class="empty">Sem logins</div>';
+}
+
+function editLink(i,btn){
+  const n=$("#ln-"+i), u=$("#lu-"+i);
+  if(n.isContentEditable){
+    P().links[i].nome=n.textContent.trim(); P().links[i].url=u.textContent.trim();
+    renderRight(); persist(); toast("Link atualizado");
+  } else { n.contentEditable=u.contentEditable="true"; n.focus(); btn.innerHTML=icon("save",12); }
+}
+function editKey(i,btn){
+  const n=$("#kn-"+i), v=$("#kv-"+i);
+  if(n.isContentEditable){
+    P().chaves[i].nome=n.textContent.trim(); P().chaves[i].valor=v.textContent.trim();
+    renderRight(); persist(); toast("Chave atualizada");
+  } else { v.textContent=P().chaves[i].valor; n.contentEditable=v.contentEditable="true"; n.focus(); btn.innerHTML=icon("save",12); }
+}
+function editLogin(i){
+  const l=P().logins[i];
+  const servico=prompt("Serviço:",l.servico); if(servico===null)return;
+  const email=prompt("E-mail / usuário:",l.email); if(email===null)return;
+  const senha=prompt("Senha (deixe vazio p/ manter):","");
+  const obs=prompt("Observação (ex.: login com Google):",l.obs||"");
+  l.servico=servico; l.email=email; if(senha) l.senha=senha; l.obs=obs||"";
+  renderRight(); persist(); toast("Login atualizado");
+}
+function addLink(){ P().links.unshift({nome:"Novo link",url:"https://",icone:"globe"}); renderRight(); persist(); }
+function addKey(){ P().chaves.unshift({nome:"Nova chave",valor:""}); renderRight(); persist(); }
+function addLogin(){ P().logins.unshift({servico:"Serviço",email:"",senha:"",obs:""}); editLogin(0); }
+function delItem(arr,i){ if(confirm("Remover este item? Esta ação não pode ser desfeita depois de salva.")){ P()[arr].splice(i,1); renderRight(); persist(); } }
+
+function pickIcon(kind,i){
+  iconTarget={kind,i};
+  $("#iconGrid").innerHTML = PICKER_ICONS.map(id=>`<button onclick="setIcon('${id}')">${icon(id,20)}<span class="iname">${ICON_LABELS[id]}</span></button>`).join("");
+  $("#ov-icons").classList.add("open");
+}
+function setIcon(id){
+  if(iconTarget&&iconTarget.kind==="link") P().links[iconTarget.i].icone=id;
+  closeModals(); renderRight(); persist();
+}
+
+/* ===== MODO COMPACTO ===== */
+const DOCK=[["link","Links rápidos","links"],["key","Chaves","keys"],["user","Logins","logins"],["map","Etapas","etapas"],["check","Checklist","checklist"],["money","Financeiro","fin"],["doc","Notas","notas"]];
+function renderDock(){
+  $("#dock").innerHTML=DOCK.map(d=>`<button class="dockBtn" onclick="openPop('${d[2]}')">${icon(d[0],20)}<span class="tip">${d[1]}</span></button>`).join("");
+}
+function toggleCompact(){
+  document.body.classList.toggle("compact");
+  $("#compactBtn").classList.toggle("on");
+  closePop();
+}
+function openPop(which){
+  const p=P(); let title="",html="";
+  if(which==="links"){title="Links rápidos";html=p.links.map(linkRow).join("");}
+  if(which==="keys"){title="Chaves";html=p.chaves.map(keyRow).join("");}
+  if(which==="logins"){title="Logins";html=p.logins.map(loginRow).join("");}
+  if(which==="etapas"){title="Etapas";html=etapasHTML(p);}
+  if(which==="checklist"){title="Checklist";html=checklistHTML(p);}
+  if(which==="fin"){title="Financeiro";html=pagamentosHTML(p)+creditosHTML(p);}
+  if(which==="notas"){title="Notas";html=p.notas.map(n=>`<div class="note"><span class="nic">${icon("bookmark",12)}</span>${esc(n)}</div>`).join("");}
+  $("#popTitle").textContent=title; $("#popBody").innerHTML=html||'<div class="empty">—</div>';
+  $("#popPanel").classList.add("open");
+}
+function closePop(){ $("#popPanel").classList.remove("open"); }
+
+/* ===== AÇÕES GERAIS ===== */
+function toggleChk(i){ P().checklist[i].feito=!P().checklist[i].feito; renderCenter(); persist(); }
+function dueSoon(day){ const t=new Date().getDate(); return ((day-t+31)%31)<=5; }
+function copyText(text,btn){
+  if(!text){ toast("Campo vazio"); return; }
+  const done=()=>{ if(btn){btn.classList.add("ok"); setTimeout(()=>btn.classList.remove("ok"),1200);} toast("Copiado"); };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(()=>fb(text,done)); }
+  else fb(text,done);
+}
+function fb(t,d){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); d(); }
+function exportProject(){ copyText(JSON.stringify(P(),null,2)); toast("JSON do projeto copiado (backup)"); }
+function openModal(w){
+  closeModals();
+  if(w==="prompt"){$("#promptBox").value=PROMPT_MOLDE;$("#ov-prompt").classList.add("open");}
+  else if(w==="diretrizes"){$("#diretrizesBox").value=DIRETRIZES;$("#ov-diretrizes").classList.add("open");}
+  else $("#ov-import").classList.add("open");
+}
+function closeModals(){ document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("open")); const e=$("#importErr"); if(e)e.style.display="none"; }
+function doImport(){
+  const box=$("#importBox"), err=$("#importErr");
+  let txt=box.value.trim().replace(/^```json\s*/i,"").replace(/```$/,"");
+  try{
+    const p=JSON.parse(txt);
+    if(!p.nome) throw new Error("Campo obrigatório ausente: nome");
+    const base={ id:(p.id||p.nome).toLowerCase().replace(/\s+/g,"-"), nome:p.nome, icone:p.icone||"folder",
+      tipo:p.tipo||"outro", status:p.status||"planejamento", descricao:p.descricao||"", ia_responsavel:p.ia_responsavel||"—",
+      armazenamento:p.armazenamento||{pasta_local:"",nuvem:"",estrategia:""},
+      fluxo:p.fluxo||[], etapas:p.etapas||[], checklist:p.checklist||[],
+      links:p.links||[], chaves:p.chaves||p.credenciais||[], logins:p.logins||[],
+      infos:p.infos||[], pagamentos:p.pagamentos||[], creditos_ia:p.creditos_ia||[], notas:p.notas||[] };
+    const ex=DATA.projetos.findIndex(x=>x.id===base.id);
+    if(ex>=0){DATA.projetos[ex]=base;current=ex;} else {DATA.projetos.push(base);current=DATA.projetos.length-1;}
+    closeModals(); box.value=""; viewCfg=false; renderAll(); persist();
+    toast(connected()?`"${base.nome}" importado e salvo na nuvem`:`"${base.nome}" importado (local)`);
+  }catch(e){ err.textContent="JSON inválido: "+e.message; err.style.display="block"; }
+}
+let toastTimer;
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2500); }
+function renderStatic(){
+  $("#logoMark").innerHTML=icon("grid",15);
+  $("#compassIc").innerHTML=icon("compass",34);
+  document.querySelectorAll("[data-ic]").forEach(el=>{ el.innerHTML=icon(el.getAttribute("data-ic"),14); });
+  renderDock();
+}
+function renderAll(){ renderTabs(); renderCenter(); renderRight(); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){closeModals();closePop();} });
+renderStatic(); renderAll(); loadRemote(); if(!connected()){ viewCfg=true; renderAll(); }
+</script>
+</body>
+</html>
