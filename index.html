@@ -6,8 +6,8 @@
 <title>Central de Projetos — Pastor Guilherme</title>
 <style>
   :root{
-    --bg:#eef1f6; --surface:#ffffff; --surface2:#f6f8fb; --surface3:#eaeef5;
-    --border:#dde3ec; --ink:#1d2433; --ink2:#5a6478; --ink3:#949db0;
+    --bg:#e3e8f1; --surface:#ffffff; --surface2:#f6f8fb; --surface3:#e0e7f1;
+    --border:#c9d3e2; --ink:#1d2433; --ink2:#5a6478; --ink3:#8a94a9;
     --laranja:#ff5c38; --roxo:#7c5cf0; --azul:#2f8fe5; --verde:#18b877; --amarelo:#e79a12; --rosa:#ee4d7e;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --shadow:0 1px 3px rgba(29,36,51,.08),0 4px 14px rgba(29,36,51,.06);
@@ -53,13 +53,13 @@
   .badge.pausado{background:var(--surface3);color:var(--ink2)}
 
   .storage{display:flex;gap:10px;padding:12px 22px;background:var(--surface2);border-top:1px solid var(--border);flex-wrap:wrap;font-size:12px}
-  .storage .stg{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:6px 10px;color:var(--ink2)}
+  .storage .stg{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:6px 10px;color:var(--ink2)}
   .storage .stg .lbl{color:var(--ink3);font-weight:700;font-size:10.5px;text-transform:uppercase}
   .storage .stg .val{font-family:var(--mono);font-size:11px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 
   .flow{display:flex;gap:0;overflow-x:auto;padding:14px 18px}
   .fstep{flex:1;min-width:104px;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;text-align:center}
-  .fstep .fic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);color:var(--ink2)}
+  .fstep .fic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);border:1px solid rgba(29,36,51,.12);color:var(--ink2)}
   .fstep .ft{font-size:11.5px;font-weight:700}
   .fstep .fs{font-size:10px;color:var(--ink3)}
   .fstep:not(:last-child):after{content:"";position:absolute;right:-8px;top:30px;width:16px;height:2px;background:var(--ink3);opacity:.4}
@@ -67,6 +67,19 @@
   .fstep.now .fic{outline:2px solid var(--laranja);color:var(--laranja)}
   .fstep.done .fic{color:var(--verde)}
 
+  .card.s-guia{background:#edf4fd;border-color:#b7d3f2}
+  .card.s-op{background:#fff2ea;border-color:#f5c8ad}
+  .card.s-fi{background:#e8f8f0;border-color:#a9dfc4}
+  .card.s-no{background:#f2edfd;border-color:#cfc0f2}
+  .card.s-guia .shead{border-bottom-color:#b7d3f2;background:#e2eefb}
+  .card.s-op .shead{border-bottom-color:#f5c8ad;background:#ffe9db}
+  .card.s-fi .shead{border-bottom-color:#a9dfc4;background:#dcf4e8}
+  .card.s-no .shead{border-bottom-color:#cfc0f2;background:#eae2fb}
+  .card.s-guia .litem,.card.s-op .litem,.card.s-fi .litem,.card.s-no .litem,
+  .card.s-guia .stage,.card.s-op .stage,.card.s-fi .stage,.card.s-no .stage,
+  .card.s-guia .chk,.card.s-op .chk,.card.s-fi .chk,.card.s-no .chk,
+  .card.s-guia .note,.card.s-op .note,.card.s-fi .note,.card.s-no .note{border-bottom-color:rgba(29,36,51,.10)}
+  .card.s-op td{border-bottom-color:rgba(29,36,51,.10)}
   .shead{display:flex;align-items:center;gap:10px;padding:13px 20px;font-size:13.5px;font-weight:800;border-bottom:1px solid var(--border)}
   .shead .sic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center}
   .shead .scount{margin-left:auto;font-size:11px;font-weight:600;color:var(--ink3)}
@@ -114,7 +127,13 @@
 
   .rightCol{position:sticky;top:120px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 140px)}
   .rcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0}
-  .rcard>.rhead{display:flex;align-items:center;gap:8px;padding:11px 14px;font-size:12.5px;font-weight:800;border-bottom:1px solid var(--border);color:var(--ink)}
+  .rcard>.rhead{display:flex;align-items:center;gap:8px;padding:11px 14px;font-size:12.5px;font-weight:800;border-bottom:1px solid var(--border);color:var(--ink);border-radius:15px 15px 0 0}
+  .rcard.links{border-color:#b7d3f2}
+  .rcard.links>.rhead{background:#e2eefb;border-bottom-color:#b7d3f2}
+  .rcard.keys{border-color:#f5c8ad}
+  .rcard.keys>.rhead{background:#ffe9db;border-bottom-color:#f5c8ad}
+  .rcard.logins{border-color:#cfc0f2}
+  .rcard.logins>.rhead{background:#eae2fb;border-bottom-color:#cfc0f2}
   .rcard>.rhead .hic{color:var(--ink2)}
   .rcard>.rhead .addBtn{margin-left:auto;width:22px;height:22px;border-radius:7px;background:var(--surface3);color:var(--ink2);display:flex;align-items:center;justify-content:center}
   .rcard>.rhead .addBtn:hover{background:var(--laranja);color:#fff}
@@ -127,14 +146,14 @@
 
   .litem{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--surface3);font-size:12.5px}
   .litem:last-child{border-bottom:none}
-  .litem .lic{width:28px;height:28px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;border:1px solid transparent;color:var(--ink2)}
+  .litem .lic{width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;color:var(--ink2)}
   .litem .lic:hover{border-color:var(--laranja)}
   .litem .lmain{flex:1;min-width:0}
   .litem .lname{font-weight:700;font-size:12px;outline:none;border-radius:4px;padding:1px 3px}
   .litem .lsub{font-family:var(--mono);font-size:10.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;outline:none;border-radius:4px;padding:1px 3px}
   .litem [contenteditable="true"]{background:#fff8e8;box-shadow:0 0 0 1px var(--amarelo)}
   .litem .lacts{display:flex;gap:3px;flex-shrink:0}
-  .mini{width:24px;height:24px;border-radius:7px;background:var(--surface2);color:var(--ink3);display:flex;align-items:center;justify-content:center}
+  .mini{width:24px;height:24px;border-radius:7px;background:#fff;border:1px solid var(--border);color:var(--ink2);display:flex;align-items:center;justify-content:center}
   .mini:hover{color:var(--ink);background:var(--surface3)}
   .mini.ok{background:#e2f7ee;color:var(--verde)}
 
@@ -161,7 +180,8 @@
   .modal{background:var(--surface);border-radius:18px;width:100%;max-width:620px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(29,36,51,.3)}
   .modal h3{padding:16px 20px;border-bottom:1px solid var(--border);font-size:14px;display:flex;align-items:center;gap:8px}
   .modal .mbody2{padding:14px 20px;overflow-y:auto;font-size:12.5px;color:var(--ink2)}
-  .modal textarea{width:100%;height:200px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--ink);font-family:var(--mono);font-size:11.5px;padding:10px;resize:vertical;margin-top:10px}
+  .modal textarea{width:100%;height:200px;background:#eaf0fa;border:1.5px solid #9fb0ca;border-radius:10px;color:var(--ink);font-family:var(--mono);font-size:11.5px;padding:10px;resize:vertical;margin-top:10px}
+  .modal textarea:focus{outline:none;border-color:var(--laranja);background:#fff;box-shadow:0 0 0 3px rgba(255,92,56,.15)}
   .modal .mfoot{padding:12px 20px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
   .modal .err{color:#d9403a;font-size:12px;margin-top:8px;display:none}
   .iconGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
@@ -176,9 +196,11 @@
   .status.err .dot{background:#d9403a}
   .cfgGrid{display:flex;flex-direction:column;gap:10px}
   .cfgField label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--ink3);display:block;margin-bottom:3px}
-  .cfgField input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-family:var(--mono);font-size:12px}
-  .cfgField textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-family:var(--mono);font-size:11px;height:150px;resize:vertical}
-  .hint{background:#fff3ee;border:1px solid #ffd3c4;color:#b3492f;font-size:11.5px;border-radius:12px;padding:9px 13px;margin-bottom:14px}
+  .cfgField input{width:100%;background:#eaf0fa;border:1.5px solid #9fb0ca;border-radius:9px;padding:9px 12px;font-family:var(--mono);font-size:12px}
+  .cfgField input:focus{outline:none;border-color:var(--laranja);background:#fff;box-shadow:0 0 0 3px rgba(255,92,56,.15)}
+  .cfgField textarea{width:100%;background:#eaf0fa;border:1.5px solid #9fb0ca;border-radius:9px;padding:9px 12px;font-family:var(--mono);font-size:11px;height:150px;resize:vertical}
+  .cfgField textarea:focus{outline:none;border-color:var(--laranja);background:#fff;box-shadow:0 0 0 3px rgba(255,92,56,.15)}
+  .hint{background:#ffe9df;border:1.5px solid #ffb89e;color:#b3492f;font-size:11.5px;border-radius:12px;padding:9px 13px;margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -806,7 +828,7 @@ function renderConfig(){
     <div class="shead"><div class="sic">${icon("cpu",16)}</div>Instruções para IAs enviarem direto ao painel</div>
     <div class="sbody">
       <p style="font-size:12.5px;color:var(--ink2);margin-bottom:8px">Cole este bloco (junto com as diretrizes) na IA que estiver trabalhando. Ela envia o projeto já preenchido ao máximo e o painel atualiza sozinho em segundos.</p>
-      <textarea readonly style="width:100%;height:190px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-family:var(--mono);font-size:11px;padding:10px">${esc(iaInstructions())}</textarea>
+      <textarea readonly style="width:100%;height:190px;background:#eaf0fa;border:1.5px solid #9fb0ca;border-radius:10px;font-family:var(--mono);font-size:11px;padding:10px">${esc(iaInstructions())}</textarea>
       <div style="margin-top:8px"><button class="btn primary" onclick="copyText(iaInstructions(),this)">${icon("copy",14)}Copiar instruções de envio</button></div>
     </div>
   </div>
